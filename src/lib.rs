@@ -1,11 +1,16 @@
 //! High-performance fixed-point decimal types for financial calculations
 //!
-//! This library provides two decimal types optimized for speed and precision:
+//! This library provides three decimal types optimized for speed and precision:
 //!
 //! - **`D64`**: 64-bit with 8 decimal places
 //!   - Range: ±92,233,720,368.54775807 (±92 billion)
 //!   - Precision: 0.00000001
 //!   - Use cases: Traditional finance, USD/EUR pricing, portfolio P&L
+//!
+//! - **`D128`**: 128-bit with 18 decimal places
+//!   - Range: ±170,141,183,460,469,231,731.687303715884105727
+//!   - Precision: 0.000000000000000001 (1 wei)
+//!   - Use cases: High-precision finance, on-chain accounting, settlement engines
 //!
 //! - **`D96`**: 96-bit with 12 decimal places
 //!   - Range: ±39,614,081,257,132.168796771975 (±39 trillion)
@@ -23,7 +28,7 @@
 //! ## Example
 //!
 //! ```rust
-//! use fixdec::{D64, D96};
+//! use fixdec::{D64, D96, D128};
 //! use std::str::FromStr;
 //!
 //! // D64 for traditional finance
@@ -35,6 +40,11 @@
 //! let eth_price = D96::from_str("2500.123456789012").unwrap();
 //! let amount = D96::from_str("0.5").unwrap();
 //! let value = eth_price * amount;
+//!
+//! // D128 for settlement precision
+//! let wei = D128::from_str("0.000000000000000001").unwrap();
+//! let one = D128::ONE;
+//! let precise = one + wei;
 //! ```
 
 #![no_std]
@@ -46,11 +56,13 @@ extern crate std;
 #[cfg(feature = "alloc")]
 extern crate alloc;
 
+mod d128;
 mod d64;
 mod d96;
 
 pub use d64::D64;
 pub use d96::D96;
+pub use d128::D128;
 
 use thiserror::Error;
 

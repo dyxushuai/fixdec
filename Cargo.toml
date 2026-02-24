@@ -18,6 +18,7 @@ exclude = [
 ]
 
 [dependencies]
+ethnum = { version = "1.5.2", default-features = false }
 serde = { version = "1.0.228", optional = true }
 thiserror = "2.0.17"
 
@@ -41,6 +42,10 @@ opt-level = 3           # Maximum optimizations (default)
 lto = true              # Link-time optimization (optional, makes builds slower but binaries faster)
 codegen-units = 1       # Better optimization (optional, slower build)
 debug = false           # No debug info (default)
+
+[[bench]]
+name = "bench_d128"
+harness = false
 
 [[bench]]
 name = "bench_d64"
